@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>História da Família</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26a14 14 0 0 1 28 0z' fill='%2317336f'/%3E%3Cpath d='M16 4v22' stroke='%23d5304b' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+    background: #f6f2ea;
+    color: #1f2430;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: #fffdf8;
+    border: 1px solid #dfd7c8;
+    border-radius: 16px;
+    padding: 32px 26px;
+    box-shadow: 0 14px 36px rgba(23, 51, 111, 0.08);
+  }
+  .emblema {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.15;
+    color: #17336f;
+    font-family: "Bodoni 72", "Bodoni MT", Didot, Georgia, serif;
+  }
+  p {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #4f5665;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2f3644;
+    margin-bottom: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .campo {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  input[type="password"], input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1px solid #cfc5b4;
+    border-radius: 10px;
+    background: #fff;
+    color: #1f2430;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  input:focus {
+    outline: 2px solid #17336f;
+    outline-offset: 1px;
+    border-color: #17336f;
+  }
+  .btn-ver {
+    padding: 0 14px;
+    border: 1px solid #cfc5b4;
+    border-radius: 10px;
+    background: #f3ede2;
+    color: #2f3644;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    white-space: nowrap;
+  }
+  .btn-abrir {
+    width: 100%;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #17336f;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: opacity 0.15s ease;
+  }
+  .btn-abrir:hover { opacity: 0.92; }
+  .btn-abrir:disabled { opacity: 0.6; cursor: wait; }
+  .status {
+    margin-top: 14px;
+    font-size: 13px;
+    min-height: 20px;
+    line-height: 1.4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #4f5665;
+  }
+  .status.erro { color: #b42336; font-weight: 600; }
+  .nota {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #eae2d3;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #6b7280;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <svg class="emblema" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M2 26a14 14 0 0 1 28 0z" fill="#17336f"/>
+      <path d="M16 4v22" stroke="#d5304b" stroke-width="2.5"/>
+    </svg>
+    <h1>História da Família</h1>
+    <p>Digite a senha enviada no grupo da família para abrir a árvore interativa, o mapa e os documentos.</p>
+    <form id="form">
+      <label for="senha">Senha</label>
+      <div class="campo">
+        <input id="senha" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="digite a senha" required>
+        <button type="button" class="btn-ver" id="bVer" aria-pressed="false">Mostrar</button>
+      </div>
+      <button type="submit" class="btn-abrir" id="bAbrir">Abrir página</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+    <div class="nota">
+      Este arquivo está protegido por criptografia no seu próprio navegador. A senha não é enviada para nenhum servidor.
+    </div>
+  </main>
+<script>
+(() => {
+  const form = document.getElementById('form');
+  const inp = document.getElementById('senha');
+  const bVer = document.getElementById('bVer');
+  const bAbrir = document.getElementById('bAbrir');
+  const st = document.getElementById('status');
+  const enc = new TextEncoder();
+
+  const msg = (t, erro = false) => {
+    st.textContent = t;
+    st.className = erro ? 'status erro' : 'status';
+  };
+
+  bVer.addEventListener('click', () => {
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    bVer.textContent = show ? 'Ocultar' : 'Mostrar';
+    bVer.setAttribute('aria-pressed', String(show));
+  });
+
+  // Pré-carrega o arquivo criptografado enquanto a pessoa cola a senha
+  let encBuf = null;
+  const encPromise = fetch('./dados.enc', { cache: 'force-cache' })
+    .then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    })
+    .then(buf => { encBuf = buf; return buf; })
+    .catch(err => { encBuf = null; throw err; });
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const pw = inp.value.trim();
+    if (!pw) {
+      msg('Digite a senha.', true);
+      inp.focus();
+      return;
+    }
+    if (!window.crypto || !crypto.subtle || typeof DecompressionStream === 'undefined') {
+      msg('Seu navegador é antigo demais para abrir esta página. Use uma versão atual do Chrome, Safari ou Edge.', true);
+      return;
+    }
+
+    bAbrir.disabled = true;
+    try {
+      if (!encBuf) msg('Baixando arquivo criptografado...');
+      const buf = encBuf || await encPromise;
+
+      const bytes = new Uint8Array(buf);
+      const magic = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+      if (magic !== 'AGY1' || bytes.length < 40) {
+        throw new Error('formato');
+      }
+      const view = new DataView(buf);
+      const iterations = view.getUint32(4, false);
+      const salt = bytes.slice(8, 24);
+      const iv = bytes.slice(24, 36);
+      const ct = bytes.slice(36);
+
+      msg('Desbloqueando página...');
+      // Pequeno respiro para o navegador pintar a mensagem antes do PBKDF2
+      await new Promise(r => setTimeout(r, 20));
+
+      const baseKey = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(pw),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+
+      let plainBuf;
+      try {
+        plainBuf = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv, additionalData: enc.encode('AGY1') },
+          aesKey,
+          ct
+        );
+      } catch {
+        msg('Senha incorreta. Confira as letras maiúsculas e os números.', true);
+        bAbrir.disabled = false;
+        inp.focus();
+        inp.select();
+        return;
+      }
+
+      msg('Abrindo árvore...');
+      const stream = new Blob([plainBuf]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const htmlText = await new Response(stream).text();
+
+      document.open();
+      document.write(htmlText);
+      document.close();
+    } catch (e) {
+      if (e && e.message === 'formato') {
+        msg('O arquivo criptografado parece incompleto. Recarregue a página.', true);
+      } else {
+        msg('Não foi possível baixar o arquivo criptografado. Verifique sua internet e recarregue a página.', true);
+      }
+      bAbrir.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
